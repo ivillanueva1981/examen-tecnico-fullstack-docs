@@ -1,1 +1,0 @@
-# examen-tecnico-fullstack-docs

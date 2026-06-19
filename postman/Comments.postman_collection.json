@@ -1,0 +1,103 @@
+{
+  "info": {
+    "_postman_id": "2d847896-424b-4039-b784-25b0398dbbb6",
+    "name": "Comments",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "3557350",
+    "_collection_link": "https://go.postman.co/collection/3557350-2d847896-424b-4039-b784-25b0398dbbb6?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Prueba de lectura de  Comentarios",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-User",
+            "value": "IngenieroFullStack",
+            "description": "Nombre del operador (para logs estructurados).",
+            "type": "text"
+          },
+          {
+            "key": "X-User-Id",
+            "value": "2",
+            "description": "ID numérico del usuario que realiza la consulta.",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://localhost:7070/api/tickets/1/comments",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7070",
+          "path": [
+            "api",
+            "tickets",
+            "1",
+            "comments"
+          ]
+        },
+        "description": "Resultado: Listará los dos comentarios asociados cronológicamente de forma descendente."
+      },
+      "response": []
+    },
+    {
+      "name": "Prueba agregar un comentario al ticket",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "description": "Formato obligatorio del mensaje.",
+            "type": "text"
+          },
+          {
+            "key": "X-User",
+            "value": "IngenieroFullStack",
+            "description": "Nombre del operador (para logs estructurados).",
+            "type": "text"
+          },
+          {
+            "key": "X-User-Id",
+            "value": "2",
+            "description": "ID numérico del usuario que realiza la consulta.",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"text\": \"Se procedió a revisar la configuración del pool de conexiones en el servidor IIS. El problema ha quedado mitigado temporalmente.\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7070/api/tickets/1/comments",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7070",
+          "path": [
+            "api",
+            "tickets",
+            "1",
+            "comments"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

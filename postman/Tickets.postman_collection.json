@@ -1,0 +1,338 @@
+{
+  "info": {
+    "_postman_id": "459cb6a8-e14f-487b-a3b4-7d93d984954e",
+    "name": "Tickets",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "3557350",
+    "_collection_link": "https://go.postman.co/collection/3557350-459cb6a8-e14f-487b-a3b4-7d93d984954e?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Prueba de búsqueda sin filtro",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-User",
+            "value": "IngenieroFullStack",
+            "description": "Nombre del operador (para logs estructurados).",
+            "type": "text"
+          },
+          {
+            "key": "X-User-Id",
+            "value": "2",
+            "description": "ID numérico del usuario que realiza la consulta.",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://localhost:7070/api/tickets",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7070",
+          "path": [
+            "api",
+            "tickets"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Prueba de filtrado combinado y paginación",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-User",
+            "value": "IngenieroFullStack",
+            "description": "Nombre del operador (para logs estructurados).",
+            "type": "text"
+          },
+          {
+            "key": "X-User-Id",
+            "value": "2",
+            "description": "ID numérico del usuario que realiza la consulta.",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://localhost:7070/api/tickets?status=Abierto&priority=Alta&page=1&pageSize=1",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7070",
+          "path": [
+            "api",
+            "tickets"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "Abierto"
+            },
+            {
+              "key": "priority",
+              "value": "Alta"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "pageSize",
+              "value": "1"
+            }
+          ]
+        },
+        "description": "Te traerá el ticket de la pasarela de pagos, indicando en los metadatos de la respuesta que hay más registros disponibles en las siguientes páginas."
+      },
+      "response": []
+    },
+    {
+      "name": "Prueba de búsqueda por ID",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-User",
+            "value": "IngenieroFullStack",
+            "description": "Nombre del operador (para logs estructurados).",
+            "type": "text"
+          },
+          {
+            "key": "X-User-Id",
+            "value": "2",
+            "description": "ID numérico del usuario que realiza la consulta.",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://localhost:7070/api/tickets?q=VPN",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7070",
+          "path": [
+            "api",
+            "tickets"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "VPN"
+            }
+          ]
+        },
+        "description": "Resultado: Te devolverá únicamente el ticket número 2"
+      },
+      "response": []
+    },
+    {
+      "name": "Prueba de Creacion de Ticket",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "description": "Formato obligatorio del mensaje.",
+            "type": "text"
+          },
+          {
+            "key": "X-User",
+            "value": "IngenieroFullStack",
+            "description": "Nombre del operador (para logs estructurados).",
+            "type": "text"
+          },
+          {
+            "key": "X-User-Id",
+            "value": "2",
+            "description": "ID numérico del usuario que realiza la consulta.",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Error al compilar imagen de producción\",\r\n  \"description\": \"El pipeline de CI/CD falla en la etapa de empaquetado debido a dependencias no resueltas de NuGet.\",\r\n  \"priority\": \"Alta\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7070/api/tickets",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7070",
+          "path": [
+            "api",
+            "tickets"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Prueba de búsqueda por ID",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-User",
+            "value": "IngenieroFullStack",
+            "description": "Nombre del operador (para logs estructurados).",
+            "type": "text"
+          },
+          {
+            "key": "X-User-Id",
+            "value": "2",
+            "description": "ID numérico del usuario que realiza la consulta.",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://localhost:7070/api/tickets/6",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7070",
+          "path": [
+            "api",
+            "tickets",
+            "6"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Prueba de Actualizacion de Ticket",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "description": "Formato obligatorio del mensaje.",
+            "type": "text"
+          },
+          {
+            "key": "X-User",
+            "value": "IngenieroFullStack",
+            "description": "Nombre del operador (para logs estructurados).",
+            "type": "text"
+          },
+          {
+            "key": "X-User-Id",
+            "value": "2",
+            "description": "ID numérico del usuario que realiza la consulta.",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Error crítico en pasarela de pagos - ASIGNADO\",\r\n  \"description\": \"El botón de pagar no responde. El equipo de desarrollo ya se encuentra revisando los logs del proveedor externo.\",\r\n  \"status\": \"EnProgreso\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7070/api/tickets/1",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7070",
+          "path": [
+            "api",
+            "tickets",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Prueba de Actualizacion Estado de Ticket",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "description": "Formato obligatorio del mensaje.",
+            "type": "text"
+          },
+          {
+            "key": "X-User",
+            "value": "IngenieroFullStack",
+            "description": "Nombre del operador (para logs estructurados).",
+            "type": "text"
+          },
+          {
+            "key": "X-User-Id",
+            "value": "2",
+            "description": "ID numérico del usuario que realiza la consulta.",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"status\": \"EnProgreso\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7070/api/tickets/5/status",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7070",
+          "path": [
+            "api",
+            "tickets",
+            "5",
+            "status"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
